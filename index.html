@@ -158,6 +158,8 @@ input,select,textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px 
 textarea{min-height:120px;resize:vertical}
 .full{grid-column:1/-1}
 .form-note{font-size:.9rem;color:var(--ink-soft)}
+#quote{scroll-margin-top:96px;transition:box-shadow .3s}
+#quote.arrived{box-shadow:0 0 0 3px var(--supply)}
 .sent{display:none;grid-column:1/-1;background:#E3F1F6;border-left:4px solid var(--return);padding:14px 16px;font-weight:500}
 .contact-info{display:grid;gap:22px}
 .contact-info strong{display:block;font-family:var(--wide);font-stretch:112%;font-size:1.05rem}
@@ -205,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><a href="#locations">Locations</a></li>
       <li><a href="#careers">Careers</a></li>
     </ul>
-    <a class="btn btn-supply" href="#contact">Request a quote</a>
+    <a class="btn btn-supply" href="#quote" data-goto-form>Request a quote</a>
   </nav>
 </header>
 
@@ -216,7 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h1>Hydronic and engineered plumbing equipment, backed by people down the road.</h1>
       <p class="lead">Pumps, boilers, water heaters, flow control and steam for commercial buildings, schools, hospitals and universities. We help engineers specify it, contractors get it on time, and facilities teams keep it running.</p>
       <div class="ctas">
-        <a class="btn btn-supply" href="#contact">Request a quote</a>
+        <a class="btn btn-supply" href="#quote" data-goto-form>Request a quote</a>
         <a class="btn btn-line" href="#parts">Find a part</a>
       </div>
       <div class="owned">
@@ -425,6 +427,10 @@ document.querySelectorAll('#nav-links a').forEach(a=>a.addEventListener('click',
 document.querySelectorAll('[data-product]').forEach(a=>a.addEventListener('click',()=>{
   const m=document.querySelector('#quote [name=msg]');
   if(!m.value.trim())m.value='I would like to talk to a specialist about '+a.dataset.product.toLowerCase()+'.';
+}));
+document.querySelectorAll('[data-goto-form]').forEach(a=>a.addEventListener('click',()=>{
+  const q=document.getElementById('quote');
+  setTimeout(()=>{q.classList.add('arrived');q.querySelector('[name=name]').focus({preventScroll:true});setTimeout(()=>q.classList.remove('arrived'),1600)},450);
 }));
 document.getElementById('quote').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
