@@ -102,8 +102,14 @@ section.block{padding:96px 0}
 .prod-list li{display:grid;grid-template-columns:72px 1.1fr 1.4fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #2D5767}
 .prod-list svg{width:56px;height:56px}
 .prod-list p{color:#A9C1CA;font-size:.98rem}
-.prod-list a{color:#fff;font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:2px solid var(--return);padding-bottom:2px;white-space:nowrap}
-.prod-list a:hover{border-color:var(--supply)}
+.prod-list li{position:relative;padding-left:14px;padding-right:14px;margin:0 -14px;transition:background .15s}
+.prod-list li:hover{background:#12465A}
+.prod-list li:focus-within{outline:3px solid var(--supply);outline-offset:-3px}
+.prod-list h3 a{color:#fff;text-decoration:none}
+.prod-list h3 a:focus-visible{outline:none}
+.prod-list h3 a::after{content:"";position:absolute;inset:0}
+.prod-list .cta{color:#fff;font-weight:600;font-size:.92rem;border-bottom:2px solid var(--return);padding-bottom:2px;white-space:nowrap}
+.prod-list li:hover .cta{border-color:var(--supply)}
 
 /* parts & repair */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
@@ -161,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .audiences{grid-template-columns:1fr 1fr}
   .audiences div:nth-child(3){border-left:0;padding-left:0}
   .prod-list li{grid-template-columns:56px 1fr;gap:6px 18px}
-  .prod-list li p,.prod-list li a{grid-column:2}
+  .prod-list li p,.prod-list li .cta{grid-column:2}
 }
 @media (max-width:1020px){
   .nav ul,.nav .btn{display:none}
@@ -269,33 +275,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <ul class="prod-list">
       <li>
         <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="18" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M28 14v28M14 28h28" stroke="#2F86AE" stroke-width="3"/></svg>
-        <h3>Pumps, pump packages and controls</h3>
+        <h3><a href="#quote" data-product="Pumps, pump packages and controls">Pumps, pump packages and controls</a></h3>
         <p>Inline and base-mounted pumps, packaged systems and variable-speed controls.</p>
-        <a href="#contact">Talk to a specialist</a>
+        <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
         <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="8" width="28" height="40" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M22 38c0-8 6-10 6-17 5 6 8 10 8 17a7 7 0 0 1-14 0z" fill="#C8402E"/></svg>
-        <h3>Boilers and water heaters</h3>
+        <h3><a href="#quote" data-product="Boilers and water heaters">Boilers and water heaters</a></h3>
         <p>High-efficiency condensing boilers, electric boilers and commercial water heating.</p>
-        <a href="#contact">Talk to a specialist</a>
+        <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
         <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 28h40" stroke="#2F86AE" stroke-width="6"/><path d="M20 18l16 20M20 38l16-20" stroke="#fff" stroke-width="2.5"/><path d="M28 18v-8M22 10h12" stroke="#fff" stroke-width="2.5"/></svg>
-        <h3>Flow control and balance</h3>
+        <h3><a href="#quote" data-product="Flow control and balance">Flow control and balance</a></h3>
         <p>Valves, sensors and accessories that keep every zone at the right flow.</p>
-        <a href="#contact">Talk to a specialist</a>
+        <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
         <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M18 44c-6-6 6-10 0-18s6-12 0-18M30 44c-6-6 6-10 0-18s6-12 0-18M42 44c-6-6 6-10 0-18s6-12 0-18" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
-        <h3>Steam products</h3>
+        <h3><a href="#quote" data-product="Steam products">Steam products</a></h3>
         <p>Traps, condensate handling and components for steam systems old and new.</p>
-        <a href="#contact">Talk to a specialist</a>
+        <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
         <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 14h18v16h18v12" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="46" cy="46" r="4" fill="#2F86AE"/><rect x="6" y="10" width="8" height="8" fill="#C8402E"/></svg>
-        <h3>Engineered plumbing equipment</h3>
+        <h3><a href="#quote" data-product="Engineered plumbing equipment">Engineered plumbing equipment</a></h3>
         <p>Booster systems, expansion and storage tanks, and domestic water solutions.</p>
-        <a href="#contact">Talk to a specialist</a>
+        <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
     </ul>
   </div>
@@ -412,6 +418,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
 btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
 document.querySelectorAll('#nav-links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
+document.querySelectorAll('[data-product]').forEach(a=>a.addEventListener('click',()=>{
+  const m=document.querySelector('#quote [name=msg]');
+  if(!m.value.trim())m.value='I would like to talk to a specialist about '+a.dataset.product.toLowerCase()+'.';
+}));
 document.getElementById('quote').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
   if(!f.name.value.trim()||!f.email.value.includes('@')){f.querySelector(f.name.value.trim()?'[name=email]':'[name=name]').focus();return}
