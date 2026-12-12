@@ -8,187 +8,172 @@
 <meta name="description" content="Concept redesign of the Hoffman Hydronics website by Fahad Hassan. Not the official site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,700;112,800;100,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EEF2F3;
-  --paper-2:#E1E8EA;
-  --ink:#13232B;
-  --ink-soft:#44565F;
-  --deep:#0E3A4A;
-  --supply:#C8402E;
-  --return:#2F86AE;
-  --line:#C3CFD3;
-  --white:#FFFFFF;
-  --wide:"Archivo",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --max:1180px;
+  --night:#0B1426;   /* page */
+  --navy:#1C2A45;    /* Hoffman navy */
+  --navy-2:#24365A;  /* raised / borders */
+  --line:#2C4068;
+  --blue:#005EB8;    /* Hoffman blue */
+  --blue-hover:#0A6FD6;
+  --sky:#5AB0FF;     /* light blue for text accents on dark */
+  --text:#E9EEF6;
+  --muted:#9DACC4;
+  --head:"Barlow Semi Condensed","Helvetica Neue",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --max:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
+body{font-family:var(--body);font-size:18px;line-height:1.6;color:var(--text);background:var(--night);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--supply);outline-offset:3px;border-radius:2px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:var(--wide);font-stretch:112%;line-height:1.08;letter-spacing:-.01em}
-h1{font-size:clamp(2.3rem,5.2vw,4.1rem);font-weight:800}
-h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
-h3{font-size:1.2rem;font-weight:700}
-p{max-width:62ch}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.05;letter-spacing:-.005em}
+h1{font-size:clamp(2.8rem,6.4vw,5.4rem);font-weight:700}
+h2{font-size:clamp(2.1rem,4vw,3.2rem)}
+h3{font-size:1.4rem}
+p{max-width:60ch}
+.muted{color:var(--muted)}
 
-/* demo notice */
-.demo{background:var(--ink);color:#DCE5E8;font-size:.85rem;text-align:center;padding:8px 16px}
-.demo a{color:#fff}
+.demo{background:#060C18;color:var(--muted);font-size:.85rem;text-align:center;padding:8px 16px}
+.demo a{color:var(--text)}
 
-/* nav */
-header.top{position:sticky;top:0;z-index:20;background:rgba(238,242,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand svg{width:38px;height:38px}
-.brand b{font-family:var(--wide);font-stretch:112%;font-weight:800;font-size:1.15rem;line-height:1}
-.brand small{display:block;font-size:.72rem;color:var(--ink-soft);font-weight:500;letter-spacing:.02em}
-.nav ul{display:flex;gap:26px;list-style:none;font-weight:500;font-size:.95rem}
-.nav ul a{white-space:nowrap;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-.nav ul a:hover{border-color:var(--return)}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-weight:600;font-size:.98rem;text-decoration:none;border:0;cursor:pointer;padding:13px 22px;border-radius:4px;transition:background .15s}
-.btn-supply{background:var(--supply);color:#fff}
-.btn-supply:hover{background:#A9321F}
-.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn-line:hover{background:var(--ink);color:#fff}
-.menu-toggle{display:none;background:none;border:0;font:600 .95rem var(--body);cursor:pointer;padding:8px}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,20,38,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:28px}
+.brand{text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.45rem;letter-spacing:.01em;white-space:nowrap}
+.brand span{color:var(--sky);font-weight:500}
+.nav ul{display:flex;gap:30px;list-style:none;font-weight:500;font-size:1rem}
+.nav ul a{text-decoration:none;color:var(--muted);white-space:nowrap;transition:color .15s}
+.nav ul a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1rem var(--body);text-decoration:none;border:0;cursor:pointer;padding:14px 26px;border-radius:3px;white-space:nowrap;transition:background .15s,color .15s}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-hover)}
+.btn-line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--muted)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--text)}
+.menu-toggle{display:none;background:none;border:0;color:var(--text);font:600 1rem var(--body);cursor:pointer;padding:8px}
 
 /* hero */
-.hero{position:relative;padding:72px 0 40px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.hero p.lead{font-size:1.2rem;color:var(--ink-soft);margin:22px 0 32px}
+.hero{position:relative;padding:96px 0 0;background:radial-gradient(1200px 600px at 85% 20%,#13244A 0%,transparent 60%),var(--night)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.25rem;color:var(--muted);margin:26px 0 38px}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.owned{margin-top:34px;display:flex;gap:28px;flex-wrap:wrap;font-size:.95rem;color:var(--ink-soft)}
-.owned span{display:flex;align-items:center;gap:8px}
-.owned i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.loop{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:18px}
-.loop figcaption{display:flex;justify-content:space-between;font-size:.8rem;color:var(--ink-soft);padding:4px 6px 10px;border-bottom:1px dashed var(--line);margin-bottom:8px}
-.loop .key{display:flex;gap:16px}
-.loop .key span{display:flex;align-items:center;gap:6px}
-.loop .key i{width:18px;height:3px;display:inline-block}
-.flow{stroke-dasharray:10 14;animation:flow 2.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-48}}
-.impeller{transform-origin:center;transform-box:fill-box;animation:spin 1.6s linear infinite}
+.drawing{position:relative}
+.drawing .lbl{font:500 12px var(--body);fill:var(--muted);letter-spacing:.02em}
+.impeller{transform-origin:360px 205px;animation:spin 9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.flow,.impeller{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.impeller{animation:none}html{scroll-behavior:auto}}
+.facts{margin-top:88px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.facts div{padding:26px 0;font-size:1.02rem;color:var(--muted)}
+.facts div+div{padding-left:28px;border-left:1px solid var(--line)}
+.facts b{display:block;color:var(--text);font-family:var(--head);font-weight:600;font-size:1.3rem;margin-bottom:2px}
 
-/* pipe rail running down sections */
-.piped{position:relative}
-.piped::before,.piped::after{content:"";position:absolute;top:0;bottom:0;width:4px;left:max(10px,calc((100vw - var(--max))/2 - 18px))}
-.piped::before{background:var(--supply)}
-.piped::after{background:var(--return);margin-left:10px}
-@media (max-width:1260px){.piped::before,.piped::after{display:none}}
-
-section.block{padding:96px 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
-.head p{color:var(--ink-soft)}
+section.block{padding:120px 0}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.section-head p{color:var(--muted)}
 
 /* audiences */
-.audiences{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
-.audiences div{padding:26px 22px 8px 0}
-.audiences div+div{padding-left:22px;border-left:1px solid var(--line)}
-.audiences p{font-size:.98rem;color:var(--ink-soft);margin-top:8px}
-.audiences a{display:inline-block;margin-top:12px;font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--return);padding-bottom:2px}
-.audiences a:hover{border-color:var(--supply)}
+.audiences{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.audiences div{padding:0 28px 0 0}
+.audiences div+div{padding-left:28px;border-left:1px solid var(--line)}
+.audiences p{font-size:1rem;color:var(--muted);margin-top:10px}
+.audiences a{display:inline-block;margin-top:16px;font-weight:600;font-size:.98rem;color:var(--sky);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.audiences a:hover{color:var(--text)}
 
 /* products */
-.products{background:var(--deep);color:#E6EEF1}
-.products h2,.products h3{color:#fff}
-.products .head p{color:#A9C1CA}
-.prod-list{list-style:none;border-top:1px solid #2D5767}
-.prod-list li{display:grid;grid-template-columns:72px 1.1fr 1.4fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #2D5767}
-.prod-list svg{width:56px;height:56px}
-.prod-list p{color:#A9C1CA;font-size:.98rem}
-.prod-list li{position:relative;padding-left:14px;padding-right:14px;margin:0 -14px;transition:background .15s}
-.prod-list li:hover{background:#12465A}
-.prod-list li:focus-within{outline:3px solid var(--supply);outline-offset:-3px}
-.prod-list h3 a{color:#fff;text-decoration:none}
+.products{background:var(--navy)}
+.prod-list{list-style:none;border-top:1px solid var(--line)}
+.prod-list li{position:relative;display:grid;grid-template-columns:1.1fr 1.3fr auto;gap:32px;align-items:baseline;padding:30px 16px;margin:0 -16px;border-bottom:1px solid var(--line);transition:background .15s}
+.prod-list li:hover{background:var(--navy-2)}
+.prod-list li:focus-within{outline:2px solid var(--sky);outline-offset:-2px}
+.prod-list h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+.prod-list h3 a{color:var(--text);text-decoration:none}
 .prod-list h3 a:focus-visible{outline:none}
 .prod-list h3 a::after{content:"";position:absolute;inset:0}
-.prod-list .cta{color:#fff;font-weight:600;font-size:.92rem;border-bottom:2px solid var(--return);padding-bottom:2px;white-space:nowrap}
-.prod-list li:hover .cta{border-color:var(--supply)}
+.prod-list p{color:var(--muted);font-size:1rem}
+.prod-list .cta{color:var(--sky);font-weight:600;font-size:.95rem;white-space:nowrap}
+.prod-list li:hover .cta{color:var(--text)}
 
-/* parts & repair */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.panel{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:34px}
-.panel h3{margin-bottom:10px}
-.panel p{color:var(--ink-soft)}
-.steps{list-style:none;counter-reset:s;margin-top:22px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
-.steps li::before{content:counter(s);font-family:var(--wide);font-weight:800;font-size:1.1rem;color:var(--return)}
-.warehouses{display:flex;gap:10px 26px;margin-top:22px;flex-wrap:wrap}
-.warehouses span{display:inline-flex;align-items:center;gap:9px;font-size:.95rem;color:var(--ink-soft)}
-.warehouses span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--return)}
+/* parts */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.warehouses{display:flex;gap:10px 28px;margin-top:26px;flex-wrap:wrap}
+.warehouses span{display:inline-flex;align-items:center;gap:10px;font-size:1rem;color:var(--muted)}
+.warehouses span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);font-family:var(--head);font-weight:600;font-size:1.4rem;color:var(--sky)}
+.steps b{display:block;font-family:var(--head);font-weight:600;font-size:1.25rem;margin-bottom:2px}
+.steps span{color:var(--muted)}
+.panel-title{font-size:1.6rem;margin-bottom:8px}
 
 /* training */
-.training{background:var(--paper-2)}
-.training-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
-.pdh{background:var(--white);border-left:6px solid var(--supply);padding:30px 32px;border-radius:0 6px 6px 0}
-.pdh dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin-top:16px;font-size:.98rem}
-.pdh dt{font-weight:600}
-.pdh dd{color:var(--ink-soft)}
+.training{background:var(--navy)}
+.pdh dl{display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--line)}
+.pdh dt,.pdh dd{padding:18px 0;border-bottom:1px solid var(--line)}
+.pdh dt{font-family:var(--head);font-weight:600;font-size:1.15rem}
+.pdh dd{color:var(--muted)}
 
 /* locations */
-.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:34px 28px}
-.states h3{font-size:1rem;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:10px}
+.states{display:grid;grid-template-columns:repeat(6,1fr);gap:32px}
+.states h3{font-size:1.15rem;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .states ul{list-style:none}
-.states li{padding:6px 0;color:var(--ink-soft)}
-.states li.hq{color:var(--ink);font-weight:600}
-.states li.hq::after{content:" (HQ)";color:var(--supply);font-weight:500}
-.states a{color:var(--ink);text-decoration:underline;text-decoration-color:#9FB0B6;text-decoration-thickness:2px;text-underline-offset:4px}
-.states a:hover{text-decoration-color:var(--return)}
-.states>div{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.states li{padding:5px 0}
+.states a{color:var(--text);text-decoration:underline;text-decoration-color:#4A6390;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.states a:hover{text-decoration-color:var(--sky);color:var(--sky)}
+.states li.hq::after{content:" HQ";color:var(--sky);font-size:.8rem;font-weight:600;margin-left:4px}
 
 /* careers */
-.careers{background:var(--ink);color:#DCE5E8}
-.careers h2{color:#fff}
-.careers .split p{color:#A9BAC0}
-.perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-.perks li{padding:14px 0;border-bottom:1px solid #2B3D45}
-.careers .btn-line{color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.careers .btn-line:hover{background:#fff;color:var(--ink)}
+.careers{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line)}
+.perks li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted)}
 
 /* contact */
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
-input,select,textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid #9FB0B6;border-radius:4px;background:#fff;color:var(--ink)}
-textarea{min-height:120px;resize:vertical}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--navy);padding:40px;border-radius:4px;scroll-margin-top:100px;transition:box-shadow .3s}
+#quote.arrived{box-shadow:0 0 0 3px var(--sky)}
+label{display:grid;gap:8px;font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;font-weight:400;font-size:1rem;padding:13px 14px;border:1px solid #3A5283;border-radius:3px;background:var(--night);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(90,176,255,.25)}
+textarea{min-height:130px;resize:vertical}
+textarea::placeholder{color:#6B7C99}
 .full{grid-column:1/-1}
-.form-note{font-size:.9rem;color:var(--ink-soft)}
-.req{color:var(--supply);font-weight:700}
-#quote{scroll-margin-top:96px;transition:box-shadow .3s}
-#quote.arrived{box-shadow:0 0 0 3px var(--supply)}
-.sent{display:none;grid-column:1/-1;background:#E3F1F6;border-left:4px solid var(--return);padding:14px 16px;font-weight:500}
-.contact-info{display:grid;gap:22px}
-.contact-info strong{display:block;font-family:var(--wide);font-stretch:112%;font-size:1.05rem}
-.contact-info a{font-size:1.15rem}
+.form-note{font-size:.9rem;color:var(--muted);font-weight:400}
+.req{color:var(--sky);font-weight:700}
+.sent{display:none;grid-column:1/-1;background:var(--navy-2);border-left:3px solid var(--sky);padding:14px 16px;font-weight:500}
+.contact-info{display:grid;gap:26px;align-content:start}
+.contact-info strong{display:block;font-family:var(--head);font-weight:600;font-size:1.1rem;color:var(--muted)}
+.contact-info a{font-size:1.3rem;text-decoration:none;border-bottom:1.5px solid var(--line)}
+.contact-info a:hover{border-color:var(--sky)}
 
-footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:.9rem;color:var(--ink-soft)}
+footer{padding:40px 0 56px;font-size:.9rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-@media (max-width:980px){
-  .hero-grid,.split,.training-grid{grid-template-columns:1fr}
-  .audiences{grid-template-columns:1fr 1fr}
-  .audiences div:nth-child(3){border-left:0;padding-left:0}
-  .prod-list li{grid-template-columns:56px 1fr;gap:6px 18px}
-  .prod-list li p,.prod-list li .cta{grid-column:2}
-}
-@media (max-width:1020px){
+@media (max-width:1100px){
   .nav ul,.nav .btn{display:none}
   .menu-toggle{display:block}
-  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--paper);padding:16px 28px 24px;border-bottom:1px solid var(--line);gap:8px}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--night);padding:16px 32px 26px;border-bottom:1px solid var(--line);gap:12px}
+  .states{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .hero-grid,.split,.section-head{grid-template-columns:1fr}
+  .audiences{grid-template-columns:1fr 1fr;gap:36px 0}
+  .audiences div:nth-child(3){border-left:0;padding-left:0}
+  .prod-list li{grid-template-columns:1fr;gap:8px}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:600px){
-  body{font-size:16px}
-  section.block{padding:68px 0}
+  body{font-size:17px}
+  .wrap{padding:0 22px}
+  section.block{padding:80px 0}
+  .hero{padding-top:56px}
   .audiences{grid-template-columns:1fr}
-  .audiences div,.audiences div+div{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .audiences div,.audiences div+div{border-left:0;padding:0 0 24px;border-bottom:1px solid var(--line)}
+  .states{grid-template-columns:1fr 1fr}
   form,.perks{grid-template-columns:1fr}
+  form{padding:26px}
 }
 </style>
 </head>
@@ -198,10 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="top">
   <nav class="wrap nav" id="nav" aria-label="Main">
-    <a class="brand" href="#top" aria-label="Hoffman Hydronics home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0E3A4A"/><path d="M11 9v22M29 9v22" stroke="#fff" stroke-width="4"/><path d="M11 20h18" stroke="#C8402E" stroke-width="4"/></svg>
-      <span><b>Hoffman Hydronics</b><small>Part of the Hoffman &amp; Hoffman family</small></span>
-    </a>
+    <a class="brand" href="#top">Hoffman <span>Hydronics</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" id="menuBtn">Menu</button>
     <ul id="nav-links">
       <li><a href="#products">Products</a></li>
@@ -210,64 +192,83 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><a href="#locations">Locations</a></li>
       <li><a href="#careers">Careers</a></li>
     </ul>
-    <a class="btn btn-supply" href="#quote" data-goto-form>Request a quote</a>
+    <a class="btn btn-blue" href="#quote" data-goto-form>Request a quote</a>
   </nav>
 </header>
 
 <main id="top">
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Hydronic and engineered plumbing equipment, backed by people down the road.</h1>
-      <p class="lead">Pumps, boilers, water heaters, flow control and steam for commercial buildings, schools, hospitals and universities. We help engineers specify it, contractors get it on time, and facilities teams keep it running.</p>
-      <div class="ctas">
-        <a class="btn btn-supply" href="#quote" data-goto-form>Request a quote</a>
-        <a class="btn btn-line" href="#parts">Find a part</a>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>Hydronic and engineered plumbing equipment, backed by people down the road.</h1>
+        <p class="lead">Pumps, boilers, water heaters, flow control and steam for commercial buildings, schools, hospitals and universities. We help engineers specify it, contractors get it on time, and facilities teams keep it running.</p>
+        <div class="ctas">
+          <a class="btn btn-blue" href="#quote" data-goto-form>Request a quote</a>
+          <a class="btn btn-line" href="#parts">Find a part</a>
+        </div>
       </div>
-      <div class="owned">
-        <span><i style="background:var(--supply)"></i>Employee-owned</span>
-        <span><i style="background:var(--return)"></i>15 branches across the Southeast</span>
-        <span><i style="background:var(--deep)"></i>Stocked in Atlanta and Greensboro</span>
-      </div>
+      <figure class="drawing" aria-label="Line drawing of an end-suction centrifugal pump with its motor, coupling, volute and impeller">
+        <svg viewBox="0 0 520 400" role="img" aria-hidden="true">
+          <g fill="none" stroke="#2C4068" stroke-width="1">
+            <path d="M20 360H500M20 352v16M500 352v16"/>
+          </g>
+          <!-- base -->
+          <rect x="30" y="300" width="460" height="16" rx="2" fill="none" stroke="#5AB0FF" stroke-width="1.5"/>
+          <path d="M60 316v18M460 316v18" stroke="#5AB0FF" stroke-width="1.5"/>
+          <!-- motor -->
+          <rect x="40" y="148" width="170" height="114" rx="10" fill="#0F1C36" stroke="#5AB0FF" stroke-width="1.5"/>
+          <path d="M62 148v114M84 148v114M106 148v114M128 148v114M150 148v114M172 148v114" stroke="#2C4068" stroke-width="1"/>
+          <path d="M70 262l-8 38M180 262l8 38" stroke="#5AB0FF" stroke-width="1.5"/>
+          <!-- coupling + shaft -->
+          <path d="M210 205h40" stroke="#5AB0FF" stroke-width="1.5"/>
+          <rect x="222" y="188" width="22" height="34" rx="3" fill="#0F1C36" stroke="#5AB0FF" stroke-width="1.5"/>
+          <!-- volute casing -->
+          <path d="M360 110a95 95 0 1 1-95 95a95 95 0 0 1 95-95h40v-60" fill="#0F1C36" stroke="#5AB0FF" stroke-width="1.5"/>
+          <path d="M400 50h-30v60" fill="none" stroke="#5AB0FF" stroke-width="1.5"/>
+          <rect x="360" y="36" width="50" height="14" fill="#0F1C36" stroke="#5AB0FF" stroke-width="1.5"/>
+          <path d="M300 285l-10 15M420 285l10 15" stroke="#5AB0FF" stroke-width="1.5"/>
+          <!-- suction inlet -->
+          <rect x="455" y="186" width="45" height="38" fill="#0F1C36" stroke="#5AB0FF" stroke-width="1.5"/>
+          <rect x="496" y="178" width="12" height="54" fill="#0F1C36" stroke="#5AB0FF" stroke-width="1.5"/>
+          <!-- impeller -->
+          <g class="impeller">
+            <circle cx="360" cy="205" r="58" fill="none" stroke="#005EB8" stroke-width="1.5"/>
+            <g stroke="#5AB0FF" stroke-width="1.6" fill="none">
+              <path d="M360 205c10-18 30-28 52-30"/>
+              <path d="M360 205c18 10 28 30 30 52"/>
+              <path d="M360 205c-10 18-30 28-52 30"/>
+              <path d="M360 205c-18-10-28-30-30-52"/>
+              <path d="M360 205c20-4 38 2 50 16"/>
+              <path d="M360 205c-20 4-38-2-50-16"/>
+            </g>
+            <circle cx="360" cy="205" r="12" fill="#0F1C36" stroke="#5AB0FF" stroke-width="1.5"/>
+          </g>
+          <!-- callouts -->
+          <g stroke="#4A6390" stroke-width="1" fill="none">
+            <path d="M125 148V110h-20"/>
+            <path d="M233 188v-50h-24"/>
+            <path d="M440 130l40-40h20"/>
+            <path d="M402 242l40 28h16"/>
+          </g>
+          <text class="lbl" x="58" y="106">Motor</text>
+          <text class="lbl" x="152" y="134">Coupling</text>
+          <text class="lbl" x="446" y="84">Volute</text>
+          <text class="lbl" x="462" y="274">Impeller</text>
+        </svg>
+      </figure>
     </div>
-
-    <figure class="loop" aria-label="Diagram of a hydronic heating loop: boiler, pump, and building coils with supply and return piping">
-      <figcaption><span>Typical hot water loop</span><span class="key"><span><i style="background:var(--supply)"></i>Supply</span><span><i style="background:var(--return)"></i>Return</span></span></figcaption>
-      <svg viewBox="0 0 520 360" role="img" aria-hidden="true">
-        <defs>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E3EAEC" stroke-width="1"/></pattern>
-        </defs>
-        <rect width="520" height="360" fill="url(#grid)"/>
-        <!-- pipes base -->
-        <path d="M130 110 H250 V60 H440 V140" fill="none" stroke="#F3D2CC" stroke-width="10" stroke-linecap="round"/>
-        <path d="M440 220 V300 H90 V230" fill="none" stroke="#CDE3EE" stroke-width="10" stroke-linecap="round"/>
-        <!-- pipes flow -->
-        <path class="flow" d="M130 110 H250 V60 H440 V140" fill="none" stroke="#C8402E" stroke-width="4" stroke-linecap="round"/>
-        <path class="flow" d="M440 220 V300 H90 V230" fill="none" stroke="#2F86AE" stroke-width="4" stroke-linecap="round"/>
-        <!-- boiler -->
-        <rect x="40" y="90" width="100" height="140" rx="6" fill="#fff" stroke="#13232B" stroke-width="2.5"/>
-        <path d="M70 190c0-16 14-20 14-36 10 12 18 22 18 36a16 16 0 0 1-32 0z" fill="#C8402E"/>
-        <text x="90" y="122" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" font-weight="600" fill="#13232B">Boiler</text>
-        <!-- pump -->
-        <circle cx="250" cy="110" r="26" fill="#fff" stroke="#13232B" stroke-width="2.5"/>
-        <g class="impeller"><path d="M250 92v36M232 110h36M237 97l26 26M263 97l-26 26" stroke="#0E3A4A" stroke-width="3" stroke-linecap="round"/></g>
-        <text x="250" y="160" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" font-weight="600" fill="#13232B">Pump</text>
-        <!-- building / coils -->
-        <rect x="380" y="140" width="120" height="80" rx="6" fill="#fff" stroke="#13232B" stroke-width="2.5"/>
-        <path d="M398 162h84M398 180h84M398 198h84" stroke="#0E3A4A" stroke-width="2"/>
-        <text x="440" y="240" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" font-weight="600" fill="#13232B">Building coils</text>
-        <!-- valve -->
-        <path d="M300 288l20 12-20 12zM340 288l-20 12 20 12z" fill="#fff" stroke="#13232B" stroke-width="2"/>
-        <text x="320" y="335" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" font-weight="600" fill="#13232B">Balancing valve</text>
-      </svg>
-    </figure>
+    <div class="facts">
+      <div><b>Employee-owned</b>Part of the Hoffman &amp; Hoffman family of companies</div>
+      <div><b>15 branches</b>Across the Carolinas, Virginia, Tennessee, Georgia and Alabama</div>
+      <div><b>Parts in stock</b>Warehouses in Atlanta and Greensboro</div>
+    </div>
   </div>
 </section>
 
-<div class="piped">
 <section class="block" aria-labelledby="who">
   <div class="wrap">
-    <div class="head"><h2 id="who">Who we work with</h2><p>One team from the first spec sheet to the last pump rebuild.</p></div>
+    <div class="section-head"><h2 id="who">Who we work with</h2><p>One team from the first spec sheet to the last pump rebuild.</p></div>
     <div class="audiences">
       <div><h3>Engineers</h3><p>System selection, sizing support and submittals, plus PDH-credit seminars.</p><a href="#training">See seminars</a></div>
       <div><h3>Contractors</h3><p>Equipment and parts from local stock, delivered when the job needs it.</p><a href="#parts">Order parts</a></div>
@@ -276,38 +277,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </div>
 </section>
-</div>
 
 <section class="block products" id="products" aria-labelledby="prod-h">
   <div class="wrap">
-    <div class="head"><h2 id="prod-h">Products</h2><p>Equipment from first-class manufacturers, matched to your building and its occupants.</p></div>
+    <div class="section-head"><h2 id="prod-h">Products</h2><p>Equipment from first-class manufacturers, matched to your building and its occupants.</p></div>
     <ul class="prod-list">
       <li>
-        <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="18" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M28 14v28M14 28h28" stroke="#2F86AE" stroke-width="3"/></svg>
         <h3><a href="#quote" data-product="Pumps, pump packages and controls">Pumps, pump packages and controls</a></h3>
         <p>Inline and base-mounted pumps, packaged systems and variable-speed controls.</p>
         <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
-        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="8" width="28" height="40" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M22 38c0-8 6-10 6-17 5 6 8 10 8 17a7 7 0 0 1-14 0z" fill="#C8402E"/></svg>
         <h3><a href="#quote" data-product="Boilers and water heaters">Boilers and water heaters</a></h3>
         <p>High-efficiency condensing boilers, electric boilers and commercial water heating.</p>
         <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
-        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 28h40" stroke="#2F86AE" stroke-width="6"/><path d="M20 18l16 20M20 38l16-20" stroke="#fff" stroke-width="2.5"/><path d="M28 18v-8M22 10h12" stroke="#fff" stroke-width="2.5"/></svg>
         <h3><a href="#quote" data-product="Flow control and balance">Flow control and balance</a></h3>
         <p>Valves, sensors and accessories that keep every zone at the right flow.</p>
         <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
-        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M18 44c-6-6 6-10 0-18s6-12 0-18M30 44c-6-6 6-10 0-18s6-12 0-18M42 44c-6-6 6-10 0-18s6-12 0-18" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
         <h3><a href="#quote" data-product="Steam products">Steam products</a></h3>
         <p>Traps, condensate handling and components for steam systems old and new.</p>
         <span class="cta" aria-hidden="true">Talk to a specialist</span>
       </li>
       <li>
-        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 14h18v16h18v12" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="46" cy="46" r="4" fill="#2F86AE"/><rect x="6" y="10" width="8" height="8" fill="#C8402E"/></svg>
         <h3><a href="#quote" data-product="Engineered plumbing equipment">Engineered plumbing equipment</a></h3>
         <p>Booster systems, expansion and storage tanks, and domestic water solutions.</p>
         <span class="cta" aria-hidden="true">Talk to a specialist</span>
@@ -316,38 +311,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<div class="piped">
 <section class="block" id="parts" aria-labelledby="parts-h">
   <div class="wrap split">
     <div>
       <h2 id="parts-h">Parts on the shelf. Pumps back in service.</h2>
-      <p style="margin-top:18px;color:var(--ink-soft)">We keep thousands of HVAC and hydronic parts in stock so a failed seal or coupler doesn't turn into a week of downtime.</p>
+      <p class="muted" style="margin-top:22px">We keep thousands of HVAC and hydronic parts in stock so a failed seal or coupler doesn't turn into a week of downtime.</p>
       <div class="warehouses"><span>Atlanta, GA warehouse</span><span>Greensboro, NC warehouse</span></div>
-      <p style="margin-top:28px"><a class="btn btn-supply" href="#contact">Order a part</a></p>
+      <p style="margin-top:36px"><a class="btn btn-blue" href="#quote">Order a part</a></p>
     </div>
-    <div class="panel">
-      <h3>Pump'nFlo pump repair</h3>
-      <p>Send us the pump. We find what failed, rebuild it, and test it before it goes back.</p>
+    <div>
+      <h3 class="panel-title">Pump'nFlo pump repair</h3>
+      <p class="muted" style="margin-bottom:26px">Send us the pump. We find what failed, rebuild it, and test it before it goes back.</p>
       <ol class="steps">
-        <li><span><b>Send it in.</b> Drop off at a branch or arrange pickup.</span></li>
-        <li><span><b>We inspect it.</b> You get a clear diagnosis and a repair-or-replace quote.</span></li>
-        <li><span><b>We rebuild and test.</b> Seals, bearings and impellers, tested under load.</span></li>
-        <li><span><b>Back in service.</b> Returned and covered by our warranty policy.</span></li>
+        <li><div><b>Send it in</b><span>Drop off at a branch or arrange pickup.</span></div></li>
+        <li><div><b>We inspect it</b><span>You get a clear diagnosis and a repair-or-replace quote.</span></div></li>
+        <li><div><b>We rebuild and test</b><span>Seals, bearings and impellers, tested under load.</span></div></li>
+        <li><div><b>Back in service</b><span>Returned and covered by our warranty policy.</span></div></li>
       </ol>
     </div>
   </div>
 </section>
-</div>
 
 <section class="block training" id="training" aria-labelledby="train-h">
-  <div class="wrap training-grid">
+  <div class="wrap split">
     <div>
       <h2 id="train-h">Training for engineers, owners and installers</h2>
-      <p style="margin-top:18px;color:var(--ink-soft)">Continuing-education seminars taught by people who apply this equipment every day, plus online courses through our manufacturer partners.</p>
-      <p style="margin-top:28px"><a class="btn btn-line" href="#contact">Ask about the next seminar</a></p>
+      <p class="muted" style="margin-top:22px">Continuing-education seminars taught by people who apply this equipment every day, plus online courses through our manufacturer partners.</p>
+      <p style="margin-top:36px"><a class="btn btn-line" href="#quote">Ask about the next seminar</a></p>
     </div>
     <div class="pdh">
-      <h3>Seminar details</h3>
+      <h3 class="panel-title" style="margin-bottom:18px">Seminar details</h3>
       <dl>
         <dt>Credit</dt><dd>PDH credits for professional engineers</dd>
         <dt>Format</dt><dd>In-person lunch-and-learns and online sessions</dd>
@@ -358,10 +351,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<div class="piped">
 <section class="block" id="locations" aria-labelledby="loc-h">
   <div class="wrap">
-    <div class="head"><h2 id="loc-h">15 branches. Local expertise.</h2><p>Headquarters: 4321 Piedmont Pkwy, Greensboro, NC 27410<br>Select a city to see that branch on a map.</p></div>
+    <div class="section-head"><h2 id="loc-h">15 branches. Local expertise.</h2><p>Headquarters: 4321 Piedmont Pkwy, Greensboro, NC 27410<br>Select a city to see that branch on a map.</p></div>
     <div class="states">
       <div><h3>North Carolina</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoffman+Hydronics+Charlotte+NC" target="_blank" rel="noopener">Charlotte</a></li><li class="hq"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoffman+Hydronics+Greensboro+NC" target="_blank" rel="noopener">Greensboro</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoffman+Hydronics+Raleigh+NC" target="_blank" rel="noopener">Raleigh</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoffman+Hydronics+Wilmington+NC" target="_blank" rel="noopener">Wilmington</a></li></ul></div>
       <div><h3>South Carolina</h3><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoffman+Hydronics+Charleston+SC" target="_blank" rel="noopener">Charleston</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoffman+Hydronics+Columbia+SC" target="_blank" rel="noopener">Columbia</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoffman+Hydronics+Greenville+SC" target="_blank" rel="noopener">Greenville</a></li></ul></div>
@@ -372,14 +364,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </div>
 </section>
-</div>
 
 <section class="block careers" id="careers" aria-labelledby="car-h">
   <div class="wrap split">
     <div>
       <h2 id="car-h">Own part of the company you work for</h2>
-      <p style="margin-top:18px">Hoffman Hydronics is employee-owned. That means everyone here has a stake in getting it right for customers.</p>
-      <p style="margin-top:28px"><a class="btn btn-line" href="#contact">See open roles</a></p>
+      <p class="muted" style="margin-top:22px">Hoffman Hydronics is employee-owned. That means everyone here has a stake in getting it right for customers.</p>
+      <p style="margin-top:36px"><a class="btn btn-line" href="#quote">See open roles</a></p>
     </div>
     <ul class="perks">
       <li>Employee ownership</li><li>Competitive pay</li>
@@ -389,17 +380,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<div class="piped">
 <section class="block" id="contact" aria-labelledby="con-h">
   <div class="wrap split">
     <div class="contact-info">
       <h2 id="con-h">Request a quote</h2>
-      <p style="color:var(--ink-soft)">Tell us about the project and the nearest branch will follow up within one business day.</p>
+      <p class="muted">Tell us about the project and the nearest branch will follow up within one business day.</p>
       <div><strong>Call</strong><a href="tel:+18008423328">(800) 842-3328</a></div>
       <div><strong>Email</strong><a href="mailto:info@hoffmanhydronics.com">info@hoffmanhydronics.com</a></div>
-      <div><strong>Headquarters</strong>4321 Piedmont Pkwy<br>Greensboro, NC 27410</div>
+      <div><strong>Headquarters</strong>4321 Piedmont Pkwy, Greensboro, NC 27410</div>
     </div>
-    <form class="panel" id="quote" novalidate>
+    <form id="quote" novalidate>
       <p class="form-note full"><span class="req" aria-hidden="true">*</span> Required</p>
       <label><span>Name <span class="req" aria-hidden="true">*</span></span><input name="name" required aria-required="true" autocomplete="name"></label>
       <label>Company<input name="company" autocomplete="organization"></label>
@@ -409,12 +399,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <label>Nearest branch<select name="branch"><option>Atlanta, GA</option><option>Birmingham, AL</option><option>Charleston, SC</option><option selected>Charlotte, NC</option><option>Chattanooga, TN</option><option>Columbia, SC</option><option>Greensboro, NC</option><option>Greenville, SC</option><option>Knoxville, TN</option><option>Nashville, TN</option><option>Raleigh, NC</option><option>Richmond, VA</option><option>Roanoke, VA</option><option>Virginia Beach, VA</option><option>Wilmington, NC</option></select></label>
       <label class="full">What do you need?<textarea name="msg" placeholder="Equipment, part numbers, project timeline"></textarea></label>
       <p class="form-note full">This concept form doesn't send anywhere yet.</p>
-      <button class="btn btn-supply full" type="submit">Request quote</button>
+      <button class="btn btn-blue full" type="submit">Request quote</button>
       <p class="sent" role="status" id="sent">Request ready. On the live site this would go to the branch you picked.</p>
     </form>
   </div>
 </section>
-</div>
 </main>
 
 <footer>
